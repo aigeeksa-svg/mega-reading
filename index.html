@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mega Reading</title>
+<meta name="claude:search" content="An exam-style English reading practice site with original passages for first secondary, Units 1 to 6. Students read a passage, answer the questions and check their score. Coral and cream classroom illustration theme with the Ministry of Education logo with a whiteboard, teachers and students reading books.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Tajawal:wght@700&family=Outfit:wght@400;500;600;700&family=Arimo:wght@400;700&display=swap">
+<style>
+:root{--coral:#F48A6F;--coral2:#E2674A;--cream:#FFF6EB;--ink:#22263A;--orange:#FF7300;--yel:#F6C46A;--mint:#9CCBB2;--lav:#B9AEDB;--sal:#F7A58E;--lime:#C9DB8A;--peri:#9DBCEB;--navy:#2E3F6B;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+img{max-width:100%;height:auto}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Outfit,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+button{font:inherit;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--c,var(--orange));color:var(--t,#fff);border:0;border-radius:999px;box-shadow:0 5px 0 rgba(34,38,58,.25);padding:10px 22px;font-weight:700;font-size:17px;min-height:50px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(34,38,58,.25)}
+@media (hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 rgba(34,38,58,.25)}}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.dots{position:absolute;pointer-events:none;fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:10 12;stroke-linecap:round;opacity:.9}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--cream);box-shadow:0 2px 0 rgba(34,38,58,.08)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Lilita One";font-size:24px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.logo i{width:40px;height:40px;border-radius:12px;background:var(--coral);display:grid;place-items:center;font-style:normal;color:#fff}
+.top nav{margin-left:auto;display:flex;gap:10px}
+.top nav a{font-size:15px;min-height:44px;padding:6px 16px}
+@media(max-width:560px){.top nav a.hide{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><i>M</i>Mega Reading</a>
+  <nav><a class="btn" href="#units">Passages</a></nav>
+</div></header>
+
+<style>
+.hero{background:var(--coral);position:relative;overflow:hidden}
+.stage{position:relative;max-width:1440px;margin:0 auto;aspect-ratio:16/9;container-type:inline-size}
+.bgimg{position:absolute;inset:0;background:url(img/hero.webp) center/cover no-repeat;animation:zoom 1.8s cubic-bezier(.16,1,.3,1) both;transform-origin:50% 60%}
+.board{position:absolute;left:28%;right:27%;top:15.5%;bottom:28%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.moe{width:9cqw;height:auto;animation:drop 1.1s .3s cubic-bezier(.34,1.56,.64,1) both}
+.board h1{font-size:8cqw;line-height:.95;color:#111;text-transform:uppercase;margin-top:.8cqw;position:relative}
+.board h1 .ln{display:block;white-space:nowrap}
+.board h1 .ch{display:inline-block;animation:letter .8s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.9s + var(--i)*.07s)}
+.scrib{position:absolute;left:4%;right:4%;bottom:-1.4cqw;width:92%;height:2.2cqw;fill:none;stroke:var(--orange);stroke-width:5;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1s 2.2s ease-out forwards}
+.edu{font-family:Tajawal,Outfit,sans-serif;font-weight:700;font-size:2cqw;color:#2b6f7f;margin:2cqw 0 1cqw;animation:up .9s 2.5s cubic-bezier(.16,1,.3,1) both}
+.board .pill{margin-top:2.4cqw;background:var(--orange);color:#fff;font-weight:600;font-size:1.55cqw;border-radius:999px;padding:.35cqw 1.6cqw;animation:pop .8s 2.7s cubic-bezier(.34,1.56,.64,1) both}
+.clock{position:absolute;right:2.5%;top:3%;width:9cqw;height:auto;animation:enter 1s 1.2s cubic-bezier(.34,1.56,.64,1) both,ring 3.2s 2.4s infinite;transform-origin:50% 60%;filter:drop-shadow(0 .4cqw 0 rgba(0,0,0,.12))}
+.bub{position:absolute;left:19.5%;top:19%;background:#fff;color:var(--ink);font-weight:700;font-size:1.7cqw;padding:.6cqw 1.4cqw;border-radius:2cqw 2cqw 2cqw .3cqw;box-shadow:0 .4cqw 0 rgba(0,0,0,.1);opacity:0;transform-origin:0 100%}
+.bub.on{animation:say 2.6s cubic-bezier(.34,1.56,.64,1) both}
+.ants{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#fff;stroke-width:.35;stroke-dasharray:1.2 1.4;stroke-linecap:round;opacity:.85;animation:march 3s linear infinite}
+.spark{position:absolute;font-family:"Lilita One";color:#fff;font-size:3cqw;opacity:.9;animation:float 6s ease-in-out infinite;text-shadow:0 .3cqw 0 rgba(0,0,0,.12)}
+.band{position:relative;padding:22px 0 34px}
+.band .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.band p{margin:0;color:#fff;font-size:21px;font-weight:600;max-width:40ch}
+.band .cta{display:flex;gap:12px;flex-wrap:wrap}
+.eduM{display:none;font-family:Tajawal,sans-serif;font-weight:700;font-size:20px;color:#fff;background:#ffffff26;border-radius:999px;padding:2px 16px}
+@media(max-width:640px){.eduM{display:block}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+@keyframes zoom{from{opacity:0;transform:scale(1.12)}}
+@keyframes drop{from{opacity:0;transform:translateY(-6cqw) scale(.6)}}
+@keyframes letter{0%{opacity:0;transform:translateY(-5cqw) rotate(-18deg) scale(.4)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+@keyframes enter{from{opacity:0;transform:translateY(-8cqw) rotate(-40deg)}}
+@keyframes ring{0%,62%,100%{transform:rotate(0)}64%{transform:rotate(-14deg)}67%{transform:rotate(12deg)}70%{transform:rotate(-10deg)}73%{transform:rotate(8deg)}76%{transform:rotate(-4deg)}79%{transform:rotate(0)}}
+@keyframes say{0%{opacity:0;transform:scale(.2) rotate(-10deg)}15%{opacity:1;transform:none}80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-1cqw) scale(.9)}}
+@keyframes march{to{stroke-dashoffset:-26}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-1.6cqw) rotate(6deg)}}
+@media(max-width:900px){.stage{width:126%;margin-left:-13%}.clock{right:13.5%;top:1.5%;width:7cqw}.spark.a{left:13%!important}.spark.b{display:none}}
+@media(max-width:640px){.board h1{font-size:8.6cqw}.moe{width:9.5cqw}.board .pill{font-size:2.2cqw}.bub{font-size:2.2cqw}}
+</style>
+<section class="hero" id="top">
+  <div class="stage" id="stage">
+    <div class="bgimg" id="bgimg" role="img" aria-label="A teacher and a student beside a classroom whiteboard"></div>
+    <svg class="ants" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 12 C20 16 30 4 46 -2"/><path d="M118 -2 C126 8 140 6 162 3"/><path d="M-2 82 C10 70 6 60 16 54"/></svg>
+    <span class="spark a" style="left:5%;top:8%;animation-delay:-1s">A</span>
+    <span class="spark" style="left:74%;top:6%;font-size:2.4cqw;animation-delay:-3s">?</span>
+    <span class="spark b" style="left:91%;top:55%;font-size:2.6cqw;animation-delay:-2s">B</span>
+    <img class="clock" src="img/clock.webp" alt="" width="200" height="256">
+    <span class="bub" id="bub">Read!</span>
+    <div class="board">
+      <img class="moe" src="img/moe.webp" alt="Ministry of Education" width="484" height="366">
+      <h1 id="title"><span class="ln">Mega</span><span class="ln">Reading</span><svg class="scrib" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C60 4 120 18 180 9 S270 6 296 12"/></svg></h1>
+      <span class="pill">Designed by T.Mona Alanazi</span>
+    </div>
+  </div>
+  <div class="band"><div class="wrap">
+    <p>Read the passage and answer the questions.</p>
+    <div class="cta"><a class="btn" href="#units" style="--c:#fff;--t:var(--ink)">Start practising</a><button class="btn" id="randBtn" style="--c:var(--navy)">Random passage</button></div>
+  </div></div>
+</section>
+
+<style>
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-top:30px;padding-bottom:10px}
+.st{background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 5px 0 rgba(34,38,58,.08)}
+.st b{display:block;font-family:"Lilita One";font-weight:400;font-size:40px;line-height:1;color:var(--coral2)}
+.st span{font-weight:600;font-size:15px}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="stats"><div class="wrap">
+  <div class="st rv"><b id="nP" data-n="22">22</b><span>original passages</span></div>
+  <div class="st rv"><b>1–6</b><span>units covered</span></div>
+  <div class="st rv"><b>Instant</b><span>score after checking</span></div>
+  <div class="st rv"><b>Key</b><span>answer key for every passage</span></div>
+</div></section>
+
+<style>
+#units{padding:60px 0 10px}
+.uh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px;align-items:end;margin-bottom:26px}
+.uh img{width:100%;display:block;border-radius:24px}
+.bob.in{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px) rotate(-.6deg)}}
+.pr.rv{transform:translateY(40px) rotate(-1.5deg)}.pr.rv.in{transform:none}
+.sh h2{font-size:clamp(38px,5.5vw,60px);color:var(--coral2)}
+.sh p{margin:10px 0 0;font-size:19px;max-width:44ch}
+@media(max-width:760px){.uh{grid-template-columns:minmax(0,1fr)}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:12px}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tile{min-height:0!important;padding:12px!important;border-radius:18px!important}.tile b{font-size:32px!important}.tile small{font-size:12px!important}.tile em{font-size:11px!important;padding:0 8px!important;margin-top:8px!important}}
+.tile{text-align:left;background:var(--c);border:0;border-radius:22px;box-shadow:0 6px 0 rgba(34,38,58,.15);padding:14px 16px;min-height:118px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,opacity .9s,translate .9s}
+.tile b{font-family:"Lilita One";font-weight:400;font-size:46px;line-height:1}
+.tile small{font-size:14px;font-weight:700;opacity:.7}
+.tile span{font-weight:700;font-size:16px;line-height:1.25;margin-top:6px}
+.tile em{margin-top:auto;font-style:normal;font-size:13px;font-weight:700;background:#ffffffaa;border-radius:999px;padding:1px 10px;align-self:flex-start}
+.tile[aria-pressed=true]{outline:4px solid var(--navy);outline-offset:3px}
+@media (hover:hover){.tile:hover{box-shadow:0 10px 0 rgba(34,38,58,.2)}}
+</style>
+<section id="units"><div class="wrap">
+  <div class="uh">
+    <div class="sh rv"><h2>Pick a passage</h2><p>Read the passage and answer the questions. Every passage uses the After Reading words of Units 1–6.</p></div>
+    <img class="rv bob" src="img/kids.webp" alt="Two students reading books" width="900" height="637">
+  </div>
+</div></section>
+
+<style>
+#list{padding:10px 0 70px}
+.lh h3{font-size:32px;margin-bottom:16px}
+.plist{display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;text-align:left;background:#fff;border:0;border-radius:22px;box-shadow:0 5px 0 rgba(34,38,58,.08);padding:14px 18px}
+@media (hover:hover){.pr:hover{box-shadow:0 9px 0 rgba(34,38,58,.14)}}
+.pr .n{width:56px;height:56px;border-radius:16px;background:var(--c);display:grid;place-items:center;font-family:"Lilita One";font-size:24px}
+.pr h4{margin:0;font-size:20px;line-height:1.25}
+.pr .ws{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pr .ws span{font-size:13px;font-weight:600;border-radius:999px;padding:1px 10px;background:var(--cream)}
+.pr .sc{font-weight:700;font-size:15px;background:var(--mint);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.pr .sc.no{background:var(--cream);color:#6b6b78}
+@media(max-width:560px){.pr{grid-template-columns:auto minmax(0,1fr);gap:12px}.pr .sc{grid-column:2;justify-self:start}.pr .n{width:46px;height:46px}}
+</style>
+<section id="list"><div class="wrap">
+  
+  <div class="plist" id="plist"></div>
+</div></section>
+
+
+<style>
+footer{padding:40px 0}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:24px;align-items:center}
+footer h3{font-size:clamp(36px,5vw,56px);color:var(--coral2)}
+footer p{margin:8px 0 0;font-weight:600}
+footer img{width:100%;border-radius:24px;display:block}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}footer img{max-width:300px}}
+</style>
+<footer><div class="wrap">
+  <div><h3>Keep reading!</h3></div>
+  <img src="img/boy.webp" alt="A student waving with a backpack" width="900" height="754">
+</div></footer>
+
+<style>
+#exam{display:none;position:fixed;inset:0;z-index:50;background:var(--cream);overflow-y:auto;overscroll-behavior:contain}
+#exam.open{display:block;animation:fade .3s ease both}
+@keyframes fade{from{opacity:0}}
+.xbar{position:sticky;top:0;z-index:3;background:var(--coral);color:#fff}
+.xbar .wrap{display:flex;align-items:center;gap:12px;height:74px}
+.ib{width:50px;height:50px;padding:0;flex:none;font-size:22px}
+.xt{flex:1;min-width:0}
+.xt b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{height:10px;border-radius:99px;background:#ffffff55;overflow:hidden;margin-top:4px}
+.prog i{display:block;height:100%;width:0;background:#fff;transition:width .4s cubic-bezier(.16,1,.3,1)}
+.xt small{font-size:13px;font-weight:600}
+.hl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer}
+.hl input{width:22px;height:22px;accent-color:var(--navy)}
+@media(max-width:560px){.hl span{display:none}}
+.xb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start;padding-top:24px;padding-bottom:130px}
+@media(max-width:980px){.xb{grid-template-columns:minmax(0,1fr)}}
+.paper{background:#fff;border-radius:24px;box-shadow:0 6px 0 rgba(34,38,58,.1);border-top:14px solid var(--coral);padding:clamp(18px,3vw,32px);font-family:Arimo,Arial,sans-serif;font-size:21px;line-height:1.65;animation:rise .6s cubic-bezier(.16,1,.3,1) both}
+@media(min-width:981px){.paper{position:sticky;top:98px;max-height:calc(100vh - 122px);overflow-y:auto}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.tag{display:inline-block;font-family:Outfit,sans-serif;font-size:14px;font-weight:700;background:var(--c);border-radius:999px;padding:2px 14px;margin-bottom:12px}
+.paper h4{margin:0 0 10px;font-size:20px;font-style:italic;text-decoration:underline}
+.txt{margin:0}
+.txt b{text-decoration:underline;text-underline-offset:3px}
+.txt mark{background:none;color:inherit}
+.hlon .txt mark{background:var(--yel);border-radius:6px;padding:0 3px}
+.qs{display:grid;gap:18px}
+.qc{animation:rise .6s cubic-bezier(.16,1,.3,1) both}
+.sec{font-family:"Lilita One";font-size:28px;color:var(--coral2);margin:4px 0 -4px}
+.qc{background:#fff;border-radius:22px;padding:18px;box-shadow:0 5px 0 rgba(34,38,58,.08);border:3px solid transparent}
+.qc .qt{font-family:Arimo,Arial,sans-serif;font-size:21px;margin-bottom:12px}
+.qc .qt b{text-decoration:underline;text-underline-offset:3px;color:var(--coral2)}
+.qn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;font:700 16px Outfit;margin-right:8px;vertical-align:middle}
+.os{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:520px){.os{grid-template-columns:minmax(0,1fr)}}
+.o{display:flex;align-items:center;gap:12px;text-align:left;background:var(--cream);border:3px solid transparent;border-radius:16px;padding:10px 12px;min-height:58px;font-family:Arimo,Arial,sans-serif;font-size:19px;font-weight:700;transition:background .2s}
+.o .l{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 15px Outfit;color:var(--coral2)}
+.o.sel{border-color:var(--navy);background:#e7ebf6;animation:tap .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tap{40%{transform:scale(1.05)}}
+.o.sel .l{background:var(--navy);color:#fff}
+.o.ok{background:#d6efdf;border-color:#3f8f63}
+.o.bad{background:#fbd9d0;border-color:#c9503a}
+.tfc{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tfc .s{flex:1 1 240px;font-family:Arimo,Arial,sans-serif;font-size:20px}
+.tfc .bt{display:flex;gap:10px}
+.tb{width:66px;height:54px;border:3px solid transparent;border-radius:16px;background:var(--cream);font:400 24px "Lilita One"}
+.tb.sel{border-color:var(--navy);background:#e7ebf6;animation:tap .35s cubic-bezier(.34,1.56,.64,1)}
+.tb.ok{background:#d6efdf;border-color:#3f8f63}
+.tb.bad{background:#fbd9d0;border-color:#c9503a}
+.qc.right{border-color:#9fd3b4}
+.qc.wrong{border-color:#f2b3a4}
+.qc.need{border-color:var(--orange);animation:shake .5s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:600;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:65;white-space:nowrap;max-width:92vw}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:4;background:#fff;box-shadow:0 -3px 0 rgba(34,38,58,.06);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.dock .wrap{display:flex;gap:10px;align-items:center}
+.dock .btn{flex:1;font-size:16px;padding:8px 10px}
+.dock .sm{flex:0 0 auto;width:50px;padding:0;font-size:24px}
+@media(max-width:560px){.dock .t{display:none}}
+.res{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:#22263a99;padding:20px}
+.res.show{display:grid;animation:fade .25s both}
+.rc{background:#fff;border-radius:28px;box-shadow:0 8px 0 rgba(34,38,58,.25);padding:28px;max-width:460px;width:100%;text-align:center;border-top:16px solid var(--c);animation:pop .6s cubic-bezier(.16,1,.3,1) both}
+.dial{width:170px;height:170px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--cream) 0)}
+.dial div{width:126px;height:126px;border-radius:50%;background:#fff;display:grid;place-items:center;font:400 40px "Lilita One"}
+.rc p{font-weight:600;margin:0 0 18px;font-size:19px}
+.rc .row2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(30px)}}
+</style>
+<div id="exam" role="dialog" aria-modal="true" aria-label="Reading passage">
+  <div class="xbar"><div class="wrap">
+    <button class="btn ib" id="back" style="--c:#fff;--t:var(--ink)" aria-label="Back to passages">←</button>
+    <div class="xt"><b id="xtitle"></b><div class="prog"><i id="pbar"></i></div><small id="ptext"></small></div>
+    <label class="hl"><input type="checkbox" id="hl"><span>Highlight words</span></label>
+  </div></div>
+  <div class="wrap xb">
+    <article class="paper" id="paper"></article>
+    <div class="qs" id="qs"></div>
+  </div>
+  <div class="dock"><div class="wrap">
+    <button class="btn sm" id="prev" style="--c:var(--cream);--t:var(--ink)" aria-label="Previous passage">‹</button>
+    <button class="btn" id="check">Check</button>
+    <button class="btn" id="key" style="--c:var(--yel);--t:var(--ink)">Answer key</button>
+    <button class="btn t" id="reset" style="--c:var(--navy)">Try again</button>
+    <button class="btn sm" id="next" style="--c:var(--cream);--t:var(--ink)" aria-label="Next passage">›</button>
+  </div></div>
+  <div id="toast" role="status"></div>
+  <canvas id="conf" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70"></canvas>
+  <div class="res" id="res"><div class="rc" id="rc">
+    <div class="dial" id="dial"><div id="score"></div></div>
+    <p id="msg"></p>
+    <div class="row2"><button class="btn" id="review" style="--c:var(--cream);--t:var(--ink)">Review answers</button><button class="btn" id="again" style="--c:var(--navy)">Try again</button><button class="btn" id="next2">Next passage →</button></div>
+  </div></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+{
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=s=>esc(s).replace(/\{\{(.+?)\}\}/g,"<b>$1</b>").replace(/&lt;&lt;(.+?)&gt;&gt;/g,"<b>$1</b>").replace(/\[\[(.+?)\]\]/g,"<mark>$1</mark>");
+const words=p=>[...new Set([...p.x.matchAll(/\{\{(.+?)\}\}|\[\[(.+?)\]\]/g)].map(m=>m[1]||m[2]))];
+const rng=s=>()=>(s=(s*9301+49297)%233280)/233280;
+const shuffle=(a,seed)=>{const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+P.forEach((p,i)=>{p.id=i;p.opts=p.q.map((q,k)=>shuffle(q.slice(1),i*7+k*13+3));p.ans=p.q.map(q=>q[1])});
+
+
+
+/* hero motion */
+document.querySelectorAll("#title .ln").forEach((ln,l)=>{const t=ln.textContent;ln.innerHTML=[...t].map((c,i)=>`<span class="ch" style="--i:${i+l*4}">${c}</span>`).join("")});
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const says=["Read!","Think!","Answer!","You can do it!","Score 13!"];let si=0;
+function talk(){const b=$("bub");b.textContent=says[si++%says.length];b.classList.remove("on");void b.offsetWidth;b.classList.add("on")}
+if(!RM){setTimeout(()=>{talk();setInterval(talk,3200)},3000);
+addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$("bgimg").style.transform=`translate(${x*-14}px,${y*-10}px) scale(1.03)`},{passive:true})}
+/* count up */
+function countUp(el){const end=+el.dataset.n;let t0=null;const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+/* confetti */
+let confId=0;function confetti(){if(RM)return;const my=++confId;const c=$("conf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+const cols=["#F48A6F","#FF7300","#F6C46A","#9CCBB2","#B9AEDB","#9DBCEB","#2E3F6B"];
+const ps=Array.from({length:160},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,r:Math.random()*6+4,a:Math.random()*6,va:(Math.random()-.5)*.4,c:cols[Math.random()*cols.length|0]}));
+let f=0;(function loop(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<180&&my===confId)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height)})()}
+
+let best={};try{best=JSON.parse(localStorage.getItem("mr-best")||"{}")}catch(e){}
+const saveBest=()=>{try{localStorage.setItem("mr-best",JSON.stringify(best))}catch(e){}};
+
+let filter="all";
+const keys=Object.keys(U);
+function list(){const L=P.filter(p=>filter==="all"||p.u===filter);
+$("plist").innerHTML=L.map(p=>`<button class="pr rv" style="--c:var(${U[p.u][2]})" data-p="${p.id}"><span class="n">${p.id+1}</span><span><h4>${esc(p.t)}</h4></span><span class="sc${best[p.id]==null?" no":""}">${best[p.id]==null?"Not tried":"Best "+best[p.id]+"/13"}</span></button>`).join("");observe()}
+$("plist").onclick=e=>{const b=e.target.closest("[data-p]");if(b)open(+b.dataset.p)};
+
+let cur=0,sel={},done=false,keyOn=false,tt;
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600)}
+function open(i){confId++;const cc=$("conf");cc.getContext("2d").clearRect(0,0,cc.width,cc.height);cur=i;sel={};done=false;keyOn=false;const p=P[i];
+$("xtitle").textContent=`${p.id+1}. ${p.t}`;
+$("paper").className="paper"+($("hl").checked?" hlon":"");
+$("paper").innerHTML=`<span class="tag" style="--c:var(${U[p.u][2]})">${U[p.u][0]}</span><h4>Read the following text, and then answer the questions below:</h4><p class="txt">${fmt(p.x)}</p>`;
+$("qs").innerHTML=`<div class="sec">A) Choose the correct answer :</div>`+p.q.map((q,k)=>`<div class="qc" id="c${k}"><div class="qt"><span class="qn">${k+1}</span>${fmt(q[0])}</div><div class="os">${p.opts[k].map((o,j)=>`<button class="o" data-k="${k}" data-v="${esc(o)}"><span class="l">${"abcd"[j]}</span><span>${esc(o)}</span></button>`).join("")}</div></div>`).join("")
++`<div class="sec">B) Put ( T ) or ( F ):</div>`+p.tf.map((t,k)=>`<div class="qc" id="t${k}"><div class="tfc"><span class="s"><span class="qn">${k+1}</span>${esc(t[0])}</span><span class="bt"><button class="tb" data-t="${k}" data-v="1" aria-label="True">T</button><button class="tb" data-t="${k}" data-v="0" aria-label="False">F</button></span></div></div>`).join("");
+$("key").textContent="Answer key";$("res").classList.remove("show");
+paint();$("exam").classList.add("open");$("exam").scrollTop=0;document.body.style.overflow="hidden";
+try{history.replaceState(null,"","#p"+(i+1))}catch(e){}}
+function paint(){const p=P[cur],show=done||keyOn;
+document.querySelectorAll(".o").forEach(b=>{const k=b.dataset.k,v=b.dataset.v,r=v===p.ans[k],s=sel["q"+k]===v;
+b.className="o"+(s?" sel":"")+(show&&r?" ok":"")+(done&&s&&!r?" bad":"")});
+document.querySelectorAll(".tb").forEach(b=>{const k=b.dataset.t,v=+b.dataset.v,r=v===p.tf[k][1],s=sel["t"+k]===v;
+b.className="tb"+(s?" sel":"")+(show&&r?" ok":"")+(done&&s&&!r?" bad":"")});
+const n=Object.keys(sel).length;$("pbar").style.width=(n/13*100)+"%";$("ptext").textContent=`${n} of 13 answered`}
+$("qs").onclick=e=>{if(done)return;const o=e.target.closest(".o"),t=e.target.closest(".tb");
+if(o)sel["q"+o.dataset.k]=o.dataset.v;if(t)sel["t"+t.dataset.t]=+t.dataset.v;if(o||t){(o||t).closest(".qc").classList.remove("need");paint()}};
+function close(){$("exam").classList.remove("open");$("res").classList.remove("show");document.body.style.overflow="";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}list()}
+$("back").onclick=close;
+$("prev").onclick=()=>open((cur-1+P.length)%P.length);
+$("next").onclick=$("next2").onclick=()=>open((cur+1)%P.length);
+$("randBtn").onclick=()=>open(Math.floor(Math.random()*P.length));
+$("hl").onchange=()=>$("paper").classList.toggle("hlon",$("hl").checked);
+$("reset").onclick=$("again").onclick=()=>open(cur);
+$("review").onclick=()=>{$("res").classList.remove("show");$("exam").scrollTo({top:0,behavior:"smooth"})};
+$("key").onclick=()=>{keyOn=!keyOn;$("key").textContent=keyOn?"Hide key":"Answer key";paint()};
+$("check").onclick=()=>{if(done)return;const p=P[cur];
+const miss=[...p.q.map((q,k)=>sel["q"+k]==null?"c"+k:null),...p.tf.map((t,k)=>sel["t"+k]==null?"t"+k:null)].filter(Boolean);
+if(miss.length){document.querySelectorAll(".qc.need").forEach(e=>e.classList.remove("need"));miss.forEach(id=>$(id).classList.add("need"));toast(miss.length===1?"One question is not answered yet.":"Some questions are not answered yet.");$(miss[0]).scrollIntoView({behavior:"smooth",block:"center"});return}
+let s=0;
+p.q.forEach((q,k)=>{const r=sel["q"+k]===p.ans[k];if(r)s++;$("c"+k).className="qc "+(r?"right":"wrong")});
+p.tf.forEach((t,k)=>{const r=sel["t"+k]===t[1];if(r)s++;$("t"+k).className="qc "+(r?"right":"wrong")});
+done=true;paint();if(best[cur]==null||s>best[cur]){best[cur]=s;saveBest()}
+$("score").textContent="0/13";$("dial").style.setProperty("--p",0);{let t0=null;const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);$("score").textContent=Math.round(s*e)+"/13";$("dial").style.setProperty("--p",Math.round(s/13*100*e));if(k<1)requestAnimationFrame(step);else if(s>=10)confetti()};requestAnimationFrame(step)}
+$("msg").textContent=s===13?"Perfect! Every answer is correct.":s>=10?"Great work! Review the red answers.":s>=7?"Good try. Read the text again and retry.":"Keep practising. Find each answer in the text.";
+$("rc").style.setProperty("--c",s>=10?"#5DB585":s>=7?"var(--yel)":"var(--coral)");
+$("res").classList.add("show")};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("exam").classList.contains("open"))$("res").classList.contains("show")?$("res").classList.remove("show"):close()});
+
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});
+function observe(){document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el))}
+const io2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){if(!RM)countUp(x.target);io2.unobserve(x.target)}}),{threshold:.5});document.querySelectorAll("[data-n]").forEach(el=>io2.observe(el));
+list();observe();
+const h=location.hash.match(/^#p(\d+)$/);if(h&&P[h[1]-1])open(h[1]-1);
+}
+</script>
+</body>
+</html>
